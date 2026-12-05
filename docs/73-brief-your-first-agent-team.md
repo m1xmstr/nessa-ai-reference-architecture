@@ -1,5 +1,7 @@
 # How to brief an AI team before spending money
 
+These examples use the writing workflow. For downloadable websites and reproducible numerical work, see [Commission a website or a computation](74-commission-a-website-or-computation.md).
+
 “Plan a trip” leaves a lot to guess. “Compare these two trains for two people, stay below $330 and get us there by 6 p.m.” gives a team a decision it can help make. Start with the thing you need to use when the work is finished.
 
 ## A four-line brief

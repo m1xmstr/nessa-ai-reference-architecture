@@ -1,0 +1,6 @@
+Outcome: A numerical report on a polynomial with a repeated real root and a complex conjugate pair.
+Goal: Investigate x^4 - 4x^3 + 5x^2 - 4x + 4 over [-3, 3]. Explain how the numerical output compares with the factorization.
+Inputs: Coefficients from highest power to constant: 1, -4, 5, -4, 4. Interval from -3 to 3.
+Known comparison: (x-2)^2 (x^2+1). Expected roots are 2 with multiplicity two, plus i and -i.
+Direction for the analyst: Report numerical residuals, distinguish multiplicity from nearby distinct roots, and explain which checks a reader can repeat.
+Acceptance: Compare every computed root with the factorization. Inspect the numerical residuals and rerun the supplied computation. A factorization establishes this example's exact roots separately.

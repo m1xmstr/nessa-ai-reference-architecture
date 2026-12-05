@@ -75,7 +75,7 @@ It documents:
 
 ## A focused workflow from the product portfolio
 
-AiZipZap lets people describe a goal, see a proposed team and its cost, then decide whether to fund the work. A trip comparison, a studio invitation and a field scope need different inputs and different checks. [Three copyable briefs and a guide to reading the estimate](./docs/73-brief-your-first-agent-team.md) · [Plan a team](https://aizipzap.com/?utm_source=github&utm_medium=referral&utm_campaign=agent_teams)
+AiZipZap lets customers commission a website, numerically investigate a polynomial or run a repeatable queue experiment. Each brief below includes inputs and a way to check the delivered files. [Three copyable project briefs](./docs/74-commission-a-website-or-computation.md) · [Plan a project](https://aizipzap.com/?utm_source=github&utm_medium=referral&utm_campaign=outcome_projects)
 
 ## Public Access Posture
 
