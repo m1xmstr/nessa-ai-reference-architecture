@@ -1,5 +1,7 @@
 # Renting an AI agent for a service desk
 
+This note records the original single-agent Job Desk offer. AiZipZap now also plans teams for personal and business projects. [Current team planning guide](73-brief-your-first-agent-team.md)
+
 A small service business can have enough notes to answer a customer and still be missing one fact that changes the job. AiZipZap rents a private Job Desk to help the operator find that gap and draft a reply. The owner chooses a name and an intake, site-visit or follow-up focus. A verified payment creates the desk and its balance. [AiZipZap examples](https://aizipzap.com/agent)
 
 For example, a fictional customer says their timber gate catches halfway through its swing. A useful handoff quotes that observation, asks for a hinge photo and leaves the repair price open. The operator reviews and edits the reply before exporting it. The desk has no ability to contact the customer or book the repair.
@@ -14,4 +16,4 @@ A $5 one-time order funds one desk. A successful run uses 25¢ plus 1¢ per star
 
 At standard U.S. domestic card pricing, processing one $5 order costs about 45¢. That leaves about $4.55 before inference, support, infrastructure, refunds and other costs. Unspent balance is still owed to the customer as service. Repeat paid usage and the cost of delivering each reviewed handoff will determine whether the product earns a profit. [Stripe pricing](https://stripe.com/pricing)
 
-PRIORITYmicro introduces the rental alongside its existing workbench. Customers buy and operate the agent in their separate AiZipZap account. [PRIORITYmicro](https://prioritymicro.com/)
+PRIORITYmicro is the parent company. Customers fund and operate their agents in their separate AiZipZap account. [PRIORITYmicro](https://prioritymicro.com/)
