@@ -75,7 +75,7 @@ It documents:
 
 ## A focused workflow from the product portfolio
 
-Our [source-backed intake workflow note](./docs/64-source-backed-intake-workflow.md) explains an application-controlled evidence and review pattern used in [AiZipZap Intake](https://aizipzap.com/agent?utm_source=github&utm_medium=reference&utm_campaign=intake_launch). AiZipZap is a separate customer-intake product; its rule-based redaction utility remains available. This does not change TryNessa's standard family-product boundary.
+AiZipZap rents a private Job Desk for service-business enquiries, site visits and customer follow-ups. Fictional examples show what the operator reviews. A $5 order funds the agent, and each completed request has a usage receipt. [Product rationale and pricing](./docs/72-renting-a-job-desk.md) · [Example handoffs](https://aizipzap.com/agent)
 
 ## Public Access Posture
 

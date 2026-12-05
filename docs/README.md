@@ -2,6 +2,10 @@
 
 This directory contains the public-safe TryNessa AI Reference Architecture documentation.
 
+## December 4, 2026
+
+- [Renting an AI agent for a service desk](72-renting-a-job-desk.md)
+
 ## November 25, 2026
 
 - [Readiness scoring method and fictional example](70-deployment-readiness.md)
