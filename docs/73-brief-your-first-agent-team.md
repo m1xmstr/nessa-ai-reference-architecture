@@ -25,7 +25,11 @@ These are fictional examples. Adapt one with information you have permission to 
 
 ## Read the price estimate
 
-Enter your goal and an expected number of requests. Read the proposed roles, the initial funding and the estimated or capped cost for that workload. Starting funds and usage charges serve different purposes. Usage comes out of prepaid funds, so adding the full usage estimate to the initial payment can count the same money twice. If the team needs more funding, check the additional amount before purchasing.
+Enter your goal and the number of projects you expect to run. Read the proposed roles, the initial funding and the estimate for that workload.
+
+For example, the weekend brief above asks for a comparison, a recommendation and a numerical check. For three projects, the planner recommends three agents, quotes $15 in initial funding and estimates $2.34–$4.05 of usage across those projects. Choosing one agent for the same three projects takes $5 to start and $0.78–$1.35 in usage. The smaller team gives up the separate preparation and review passes.
+
+Usage comes out of the prepaid funds. In the three-agent example, the $15 already covers the $4.05 usage ceiling for those three projects. If you plan a larger workload, read the maximum funding amount including any refills before purchasing.
 
 After a real run, compare the result against the original inputs. Verify every consequential number, promise and date. A paid receipt tells you what the work used. The decision to send the result, buy a ticket or book a visit stays with you.
 
