@@ -1,0 +1,8 @@
+Compare the two supplied itineraries for a family weekend. Write one short recommendation and a side-by-side comparison. Check the total cost and number of changes. Use only the fictional options below.
+
+Our hard limit is $330 for transportation for two. We need to arrive by 6 p.m. Friday and would prefer fewer transfers. Lodging and food are already arranged.
+
+Option A costs $128 per person round trip. There is one change each way. Friday arrival is 5:40 p.m.
+Option B costs $154 per person round trip. There are no changes. Friday arrival is 5:10 p.m.
+
+Show the total transportation cost for two, the trade-off and one thing to verify before booking. Treat every price and time as a supplied assumption. Leave booking to us.

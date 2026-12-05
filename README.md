@@ -75,7 +75,7 @@ It documents:
 
 ## A focused workflow from the product portfolio
 
-AiZipZap rents a private Job Desk for service-business enquiries, site visits and customer follow-ups. Fictional examples show what the operator reviews. A $5 order funds the agent, and each completed request has a usage receipt. [Product rationale and pricing](./docs/72-renting-a-job-desk.md) · [Example handoffs](https://aizipzap.com/agent)
+AiZipZap lets people describe a goal, see a proposed team and its cost, then decide whether to fund the work. A trip comparison, a studio invitation and a field scope need different inputs and different checks. [Three copyable briefs and a guide to reading the estimate](./docs/73-brief-your-first-agent-team.md) · [Plan a team](https://aizipzap.com/?utm_source=github&utm_medium=referral&utm_campaign=agent_teams)
 
 ## Public Access Posture
 
