@@ -2,6 +2,10 @@
 
 This directory contains the public-safe TryNessa AI Reference Architecture documentation.
 
+## December 5, 2026
+
+- [Compare two quotes and find the month the answer changes](75-comparing-two-quotes.md)
+
 ## December 4, 2026
 
 - [Commission a website, a polynomial investigation or a queue experiment](74-commission-a-website-or-computation.md)
