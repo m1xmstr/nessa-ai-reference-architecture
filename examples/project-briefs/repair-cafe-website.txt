@@ -1,0 +1,8 @@
+Outcome: An editable website for a fictional community repair café.
+Goal: Help a visitor decide what to bring and how to volunteer.
+Site name: Juniper Repair Café
+Contact: hello@example.org (fictional; replace with your own address before publishing).
+Source: Our next session is May 14, 10 a.m. to 2 p.m., at Rowan Hall. Bring one small item. Walk-ins are welcome. Keep your item with you during the session. Repairs are not guaranteed.
+Direction for the first agent: Identify the visitor's two main decisions. Keep all event details traceable to the source.
+Direction for the builder: Give event details and volunteering separate navigation targets. Include the supplied contact address.
+Acceptance: Unzip the site. Open it at phone width, follow each navigation link and confirm the date, venue and address.

@@ -1,0 +1,6 @@
+Outcome: A reproducible computational comparison of two staffing plans at a fictional check-in desk.
+Goal: Estimate the change in modeled mean wait when a third desk joins two existing desks.
+Inputs: 12 arrivals per hour, 8 services per hour per desk, two control desks and three treatment desks. Simulate 300 arrivals per run, repeat 30 times, use seed 42.
+Direction for the experiment designer: Use the same arrivals and service durations for both scenarios. Identify the source of uncertainty.
+Direction for the analyst: Report both modeled mean waits in minutes, their paired difference and the interval across replications. Explain how starting with an empty queue affects interpretation.
+Acceptance: Use the same input settings and seed to reproduce the result. Check that every replication compares the same underlying customer stream. Compare assumptions with actual operating data before changing staffing.

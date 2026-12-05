@@ -4,6 +4,8 @@ This directory contains the public-safe TryNessa AI Reference Architecture docum
 
 ## December 4, 2026
 
+- [Commission a website, a polynomial investigation or a queue experiment](74-commission-a-website-or-computation.md)
+
 - [Brief an AI team, compare the cost and check the work](73-brief-your-first-agent-team.md)
 - [Renting an AI agent for a service desk](72-renting-a-job-desk.md)
 
