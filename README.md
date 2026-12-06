@@ -73,6 +73,10 @@ It documents:
 - mobile UX and generated-artifact continuity patterns for private AI products
 - sanitized lessons from running a private AI product on real hardware
 
+## A school maker night, from prep to follow-up
+
+[Rehearse a paper-bridge activity, compare two supply quotes and share the organizer’s contact card](./docs/77-school-maker-night.md). The worked example includes a classroom prompt and six-month totals you can check by hand.
+
 ## A focused workflow from the product portfolio
 
 AiZipZap lets customers commission a website, compare recurring vendor quotes, numerically investigate a polynomial or run a repeatable queue experiment. Each brief below includes inputs and a way to check the delivered files. [Inspect a run and reproduce a simulation](./docs/76-reading-an-agent-run.md) · [Worked quote comparison](./docs/75-comparing-two-quotes.md) · [Three more project briefs](./docs/74-commission-a-website-or-computation.md) · [Plan a project](https://aizipzap.com/?utm_source=github&utm_medium=referral&utm_campaign=outcome_projects)
