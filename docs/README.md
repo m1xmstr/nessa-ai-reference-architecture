@@ -4,6 +4,7 @@ This directory contains the public-safe TryNessa AI Reference Architecture docum
 
 ## December 5, 2026
 
+- [Read an agent run and reproduce a queue experiment](76-reading-an-agent-run.md)
 - [Compare two quotes and find the month the answer changes](75-comparing-two-quotes.md)
 
 ## December 4, 2026
