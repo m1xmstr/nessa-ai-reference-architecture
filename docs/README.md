@@ -2,6 +2,10 @@
 
 This directory contains the public-safe TryNessa AI Reference Architecture documentation.
 
+## December 12, 2026
+
+- [Test a model privately before changing a shared assistant](78-private-model-evaluation.md)
+
 ## December 5, 2026
 
 - [Run a school maker night on a small budget](77-school-maker-night.md)

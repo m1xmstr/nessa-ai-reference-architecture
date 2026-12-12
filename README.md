@@ -17,6 +17,10 @@ TryNessa AI is a private family-focused AI platform built around a simple princi
 >
 > Matt Faust, 2026-05-03
 
+## Evaluating private models — December 12, 2026
+
+[Check a model before changing a shared assistant](docs/78-private-model-evaluation.md). A fictional science club counts the files it still needs, tests a faster model against ten charts and catches a mistake that would have misled a student.
+
 ## Deployment readiness and upstream options — November 25, 2026
 
 Use a twelve-area worksheet and a fictional library example to estimate readiness and prioritize validation. The companion guide compares OKD, AWX and other community projects by the work it takes to operate them. [Readiness scoring method](docs/70-deployment-readiness.md) · [Upstream platform options](docs/71-upstream-platform-options.md)
