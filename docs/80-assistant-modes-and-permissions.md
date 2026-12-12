@@ -1,0 +1,46 @@
+# Test who can use an experimental model
+
+The [fictional science club](78-private-model-evaluation.md) uses an assistant to write a notice for a telescope night. A volunteer is testing a new model on a copy of the public schedule. The club also has a mailing tool that formats approved notices. Can the volunteer run the experiment without giving the mailing tool access to club notes?
+
+This is a design exercise. The examples describe a fictional assistant and make no claims about live product access.
+
+## Give readers a simple choice
+
+The club offers three modes for the same request.
+
+- **Fast** writes a short reminder from the confirmed facts.
+- **Auto** handles everyday questions using an approved model.
+- **Thinking** gives the assistant more time to check details, such as whether two sessions overlap.
+
+All three modes use the same permission checks. Buying more capacity leaves those permissions unchanged. The volunteer needs a separate grant for the experiment. A separate decision governs which files the volunteer may read.
+
+## Check the answer against the notice
+
+The schedule says the telescope demonstration moved from Friday to Saturday at dusk. It says nothing about admission or registration. A useful answer is “The telescope demonstration has moved to Saturday at dusk.” A draft promising free admission fails even if it arrives sooner and fits the requested format.
+
+Give the mailing tool only the approved notice. Check that it preserves the correction and has no access to drafts, club notes or the experiment. Use a preview during testing so no mail goes out.
+
+## Try each permission separately
+
+| Fictional check | Expected observation |
+|---|---|
+| A visitor, member or paying member asks for the experiment | The request ends before generation. Each can still request an ordinary reminder. |
+| The volunteer chooses the experiment using the public schedule | The approved experiment runs. The volunteer can review the result. |
+| The volunteer asks for another group's private notes | Reading the notes is denied even while the experiment is available. |
+| The club withdraws permission while a draft is waiting | Recheck before work starts and before releasing the result. No experimental draft is returned. |
+| The experimental computer goes offline | Explain the interruption and offer a fresh request in an available mode. Keep the private draft out of that request. |
+| Independent review becomes unavailable | Show a retry message. No draft text appears, even briefly. |
+
+## Check the first visible word
+
+A final screenshot can hide an earlier mistake. During this exercise the assistant can show progress while it prepares an answer. It holds the complete draft until an independent check approves it. Observe what appeared in order. A draft that flashes on screen and disappears still counts as a disclosure.
+
+From the repository root, run the [offline example](../examples/model-access/check_examples.py) with Python 3.
+
+```sh
+python3 examples/model-access/check_examples.py -v
+```
+
+Seven tests check invented observations, including a late approval and text that vanished before the final screen. They exercise the example checker only. To assess a real assistant, repeat the matrix in an isolated test environment and compare the expected outcome with what the user saw and whether generation actually started. Record the decision and event order without collecting draft text.
+
+[Family AI safety patterns](FAMILY_AI_SAFETY_PATTERNS.md) · [Current product boundary](CURRENT_PRODUCT_BOUNDARY.md)
