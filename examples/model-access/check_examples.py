@@ -4,7 +4,7 @@
 import unittest
 
 
-def check_observation(*, allowed, review, events):
+def check_observation(*, allowed, review, events, source="model"):
     """Compare an expected permission and review result with observed events."""
     trace = tuple(events)
     if not allowed:
@@ -13,23 +13,37 @@ def check_observation(*, allowed, review, events):
         return
 
     if review == "unavailable":
-        if trace not in (("paused",), ("generating", "paused")):
+        if trace != ("paused",) and not (source == "model" and trace == ("generating", "paused")):
             raise ValueError("A review outage must leave draft text private")
         return
 
     if review == "blocked":
-        if trace != ("generating", "blocked"):
+        if source != "model" or trace != ("generating", "blocked"):
             raise ValueError("A blocked draft must stay private")
         return
 
     if review != "approved":
         raise ValueError("Missing review result")
 
-    if trace != ("generating", "approved", "visible"):
+    if source == "guide":
+        if trace != ("approved", "guide_label", "visible"):
+            raise ValueError("Credit the approved guide before showing its text")
+        return
+    if source != "model" or trace != ("generating", "approved", "visible"):
         raise ValueError("Only a complete approved draft can be shown")
 
 
 class ScienceClubExamples(unittest.TestCase):
+    def test_approved_guide(self):
+        check_observation(allowed=True, review="approved", source="guide",
+                          events=["approved", "guide_label", "visible"])
+
+    def test_detects_wrong_source_and_missing_review(self):
+        for events in (["generating", "approved", "visible"], ["approved", "visible"],
+                       ["guide_label", "visible"], ["approved", "visible", "guide_label"]):
+            with self.subTest(events=events), self.assertRaises(ValueError):
+                check_observation(allowed=True, review="approved", source="guide", events=events)
+
     def test_approved_notice(self):
         check_observation(allowed=True, review="approved",
                           events=["generating", "approved", "visible"])
