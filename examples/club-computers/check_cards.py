@@ -32,14 +32,22 @@ class Club:
         self.cards.clear()
         self.disconnected.clear()
 
-    def try_desk(self, desk, task, *, permitted):
-        """The volunteer must name one desk. A refusal ends this attempt."""
+    def choice(self, desk, task, *, permitted):
+        """Check permission before revealing whether a desk is available."""
         if permitted is not True or task not in PEAK or desk not in RESERVE:
-            return None
+            return "hidden"
         if task == "rehearsal" and desk != "booth":
-            return None
+            return "hidden"
+        if desk in self.disconnected:
+            return "offline"
         free = self.cards.get(desk)
         if desk in self.in_use or free is None or free - RESERVE[desk] < PEAK[task]:
+            return "unavailable"
+        return "ready"
+
+    def try_desk(self, desk, task, *, permitted):
+        """Check the selected desk again just before handing over the job."""
+        if self.choice(desk, task, permitted=permitted) != "ready":
             return None
         ticket = object()  # A fresh paper stub for this attempt.
         self.in_use[desk] = ticket
@@ -62,6 +70,29 @@ class ClubChecks(unittest.TestCase):
         for desk in ("booth", "hall"):
             self.assertIsNone(self.club.try_desk(desk, "sky map", permitted=True))
         self.assertEqual(self.club.in_use, {})
+
+    def test_visitors_cannot_tell_whether_the_booth_is_online(self):
+        for permission in (False, None, "yes"):
+            self.assertEqual(self.club.choice("booth", "rehearsal", permitted=permission), "hidden")
+        self.club.disconnect("booth")
+        self.assertEqual(self.club.choice("booth", "rehearsal", permitted=False), "hidden")
+
+    def test_host_can_check_again_without_starting_a_rehearsal(self):
+        self.club.disconnect("booth")
+        self.assertEqual(self.club.choice("booth", "rehearsal", permitted=True), "offline")
+        self.club.next_round()
+        self.assertEqual(self.club.choice("booth", "rehearsal", permitted=True), "unavailable")
+        self.club.present("booth", 2, 10, ready=True)
+        self.assertEqual(self.club.choice("booth", "rehearsal", permitted=True), "ready")
+        self.assertEqual(self.club.in_use, {})
+
+    def test_lost_selection_never_moves_a_sign_to_another_ready_desk(self):
+        self.club.present("booth", 1, 12, ready=True)
+        self.assertEqual(self.club.choice("booth", "sign", permitted=True), "ready")
+        self.club.disconnect("booth")
+        self.assertIsNone(self.club.try_desk("booth", "sign", permitted=True))
+        self.assertEqual(self.club.in_use, {})
+        self.assertIsNotNone(self.club.try_desk("hall", "sign", permitted=True))
 
     def test_two_smaller_jobs_can_run_at_the_same_time(self):
         booth = self.club.try_desk("booth", "rehearsal", permitted=True)

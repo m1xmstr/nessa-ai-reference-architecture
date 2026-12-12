@@ -29,7 +29,13 @@ Issue a new ticket for each attempt. To collect a result, the volunteer needs pe
 
 If the booth disconnects during rehearsal, tell the host “We lost contact with the booth. Try the rehearsal again when it reconnects.” Never copy the script into a request for the hall. If the host wants a public sign, start a separate request using the approved directions.
 
-## Run the ten checks
+## What should the volunteer see?
+
+A visitor and the host open the rehearsal menu. The visitor has no permission to rehearse, so the menu omits the booth whether it’s connected or offline. The host sees **Booth · Offline** and can check again. Once a fresh card confirms the booth is ready, the host can choose when to start. Checking availability never starts a rehearsal.
+
+Try a harder case with the public sign. Give the booth 12 GiB free. After its 4 GiB reserve, it has exactly the 8 GiB the sign needs. The hall could also handle the sign. Select the booth, then disconnect it before handing over the job. Keep the draft with the volunteer. The hall gets the sign only if the volunteer explicitly selects it and starts a new attempt.
+
+## Run the thirteen checks
 
 From the repository root, run the [paper exercise in Python](../examples/club-computers/check_cards.py).
 
