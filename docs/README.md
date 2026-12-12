@@ -7,6 +7,7 @@ This directory contains the public-safe TryNessa AI Reference Architecture docum
 - [Test a model privately before changing a shared assistant](78-private-model-evaluation.md)
 - [Test who can use an experimental model](80-assistant-modes-and-permissions.md)
 - [Keep unfinished images and clips private](81-reviewing-posters-and-flipbooks.md)
+- [Can the announcer stop in time?](82-interrupting-an-announcement.md)
 
 ## December 5, 2026
 
