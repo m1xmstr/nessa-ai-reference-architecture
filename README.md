@@ -23,6 +23,8 @@ TryNessa AI is a private family-focused AI platform built around a simple princi
 
 [Test who can use an experimental model](docs/80-assistant-modes-and-permissions.md). The club prepares a telescope night notice and checks whether anyone saw a draft before review. An offline exercise shows why the final screen can miss a disclosure.
 
+[Keep unfinished images and clips private](docs/81-reviewing-posters-and-flipbooks.md). A tabletop exercise turns a three-card flipbook into a test for late results, missing review decisions and private pickup.
+
 ## Deployment readiness and upstream options — November 25, 2026
 
 Use a twelve-area worksheet and a fictional library example to estimate readiness and prioritize validation. The companion guide compares OKD, AWX and other community projects by the work it takes to operate them. [Readiness scoring method](docs/70-deployment-readiness.md) · [Upstream platform options](docs/71-upstream-platform-options.md)

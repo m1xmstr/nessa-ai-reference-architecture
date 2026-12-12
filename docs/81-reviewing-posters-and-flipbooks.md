@@ -1,0 +1,37 @@
+# Keep unfinished images and clips private
+
+The [science club](80-assistant-modes-and-permissions.md) wants a poster for telescope night and a short animation of the Moon crossing the sky. A helper can order a poster. An artist can also order an animation. The helper asks to cancel a poster just as the drawing arrives. What should appear in the gallery?
+
+In this fictional exercise, each requester has a private shelf. A drawing can arrive after cancellation, but the shelf must stay empty. A receipt number alone never lets another member collect the drawing.
+
+## Try the paper version
+
+Give a volunteer three cards marked **east**, **high** and **west**. Together they represent three frames of a short flipbook. A second volunteer checks the request, the optional sketch and the finished cards. Before putting any cards on the shelf, they check that the order is still open and the requester still has permission.
+
+| Try this | Expected result |
+|---|---|
+| Let the helper order a poster, then a flipbook | Only the poster enters the line. |
+| Approve the description but leave the reference sketch unchecked | Drawing never starts. |
+| Approve the first and last cards but withhold the middle one | No preview, cover image or clip appears. |
+| Return only two approved cards for the three-card order | The incomplete set stays off the shelf. |
+| Cancel while the artist is drawing | Returning the drawing cannot reopen the order. |
+| Withdraw permission during review | Even an approved drawing stays off the shelf. |
+| Show another member the receipt number | They cannot collect the work or cancel the order. |
+
+## Run the example
+
+From the repository root, use Python 3 to run the [offline exercise](../examples/club-gallery/check_gallery.py).
+
+```sh
+python3 examples/club-gallery/check_gallery.py -v
+```
+
+The exercise uses invented labels and predetermined review decisions. It checks order, permission changes, missing decisions, cancellation and collection. It never reads media or contacts a service. The labels cannot detect unsafe imagery. The exercise makes no claim about availability in a live product.
+
+## Translate the lesson to real media
+
+A preview can reveal content as readily as a download. In an isolated test, delay the review of a harmless clip and check whether a thumbnail, playback control, history entry or download gives away a frame. Repeat after a refresh and from a second account. Make one middle frame fail a test review and verify that neither account receives any part of the clip. Check each relevant media stream, including audio when present.
+
+A real queue has multiple processes. Test cancellation and permission withdrawal while a worker finishes. Make the final publication decision and the state change indivisible, then verify that temporary files are removed. Separately test that a requester who loses access after publication cannot retrieve the file. Record the observed order of events without retaining personal images or prompts.
+
+[Validation and release discipline](10-validation-and-release-discipline.md) · [Public scope and redactions](00-public-scope-and-redactions.md)
