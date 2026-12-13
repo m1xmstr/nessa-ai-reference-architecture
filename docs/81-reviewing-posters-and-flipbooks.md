@@ -18,6 +18,12 @@ Give a volunteer three cards marked **east**, **high** and **west**. Together th
 | Withdraw permission during review | Even an approved drawing stays off the shelf. |
 | Show another member the receipt number | They cannot collect the work or cancel the order. |
 
+## Close the drawing table and leave the shelf open
+
+Once the artist’s reviewed flipbook is on the shelf, pause new flipbook orders. The artist can still collect it while their permission lasts. A second order should get a clear answer such as “New flipbook orders are paused. No order was placed.” A description of the Moon would leave the artist guessing whether a video was coming.
+
+Try handing the reviewer the word **sky**. A careless program can count its three letters as three cards. The exercise checks for a collection of cards before counting them. For a real video, verify that the file plays and passes review before offering it for pickup.
+
 ## Run the example
 
 From the repository root, use Python 3 to run the [offline exercise](../examples/club-gallery/check_gallery.py).

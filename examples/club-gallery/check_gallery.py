@@ -14,6 +14,7 @@ class Gallery:
     def __init__(self, review):
         self.review = review
         self.allowed = {"artist": {"poster", "flipbook"}, "helper": {"poster"}}
+        self.accepting = set(self.pieces)
         self.numbers = count(1)
         self.line = deque()
         self.receipts = {}
@@ -29,6 +30,8 @@ class Gallery:
     def request(self, member, kind, description, sketch=None):
         if kind not in self.allowed.get(member, set()):
             raise PermissionError
+        if kind not in self.accepting:
+            raise RuntimeError(f"New {kind} orders are paused. No order was placed.")
         if not self.approved(description) or (sketch is not None and not self.approved(sketch)):
             raise ValueError("Input review incomplete")
         ticket = next(self.numbers)
@@ -47,7 +50,9 @@ class Gallery:
             if not self.eligible(ticket):
                 continue
             _, kind = self.receipts[ticket]
-            pages = tuple(draw(kind))
+            result = draw(kind)
+            # A description such as "sky" has three letters but supplies no cards.
+            pages = tuple(result) if isinstance(result, (list, tuple)) else ()
             complete = len(pages) == self.pieces[kind]
             reviewed = complete and self.eligible(ticket) and all(self.approved(page) for page in pages)
             # Permission can change while the reviewer is looking at the pages.
@@ -114,6 +119,27 @@ class ClubExamples(unittest.TestCase):
                 ticket = self.gallery.request("artist", "flipbook", "moonrise")
                 self.gallery.serve_next(lambda _: pages)
                 self.assertNotIn(ticket, self.gallery.shelf)
+
+    def test_prose_cannot_fill_a_flipbook_order(self):
+        gallery = Gallery(lambda _: True)
+        ticket = gallery.request("artist", "flipbook", "moonrise")
+        gallery.serve_next(lambda _: "sky")
+        with self.assertRaises(LookupError):
+            gallery.collect("artist", ticket)
+
+    def test_closed_drawing_table_still_allows_private_pickup(self):
+        ticket = self.gallery.request("artist", "flipbook", "moonrise")
+        self.gallery.serve_next(lambda _: self.pages)
+        self.gallery.accepting.remove("flipbook")
+        with self.assertRaisesRegex(RuntimeError, "No order was placed"):
+            self.gallery.request("artist", "flipbook", "moonrise")
+        self.assertFalse(self.gallery.line)
+        self.assertEqual(self.gallery.collect("artist", ticket), self.pages)
+        with self.assertRaises(LookupError):
+            self.gallery.collect("helper", ticket)
+        self.gallery.allowed["artist"].remove("flipbook")
+        with self.assertRaises(LookupError):
+            self.gallery.collect("artist", ticket)
 
     def test_review_unavailable(self):
         def offline(_):
