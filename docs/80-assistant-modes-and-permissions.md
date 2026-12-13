@@ -44,6 +44,21 @@ Ask the volunteer to try four cases on a phone. Keep each explanation beside the
 
 Check the event record for the guide answer. It should show an approved passage and its source. A progress message claiming the model was working would mislead the volunteer.
 
+## Tell saving and remembering apart
+
+Two volunteers borrow the telescope on different nights. Both have permission to try the club’s assistant. Priya asks for a Saturday checklist, closes her browser and reopens the chat. She asks, “What should I pack for that night?” A useful check looks in two places. Does she see the original checklist in history? Does the next request include enough of the Saturday plan to understand “that night”?
+
+| Try this in the fictional club | What to check |
+|---|---|
+| Priya reopens her saved conversation | The question and approved answer appear together. A follow-up can use recent exchanges from this chat. |
+| Another approved volunteer tries Priya’s conversation | The volunteer cannot list, read, continue or delete it. |
+| Priya chooses an unsaved question | Its input includes no Saturday plan. Reloading leaves the saved conversation unchanged. |
+| Priya starts a different saved conversation | The assistant gets no previous checklist. |
+| Priya deletes a chat while a reply is pending | The late reply cannot recreate the deleted conversation. |
+| A save fails after review | The interface explains that saving could not be confirmed. No incomplete pair appears in history. |
+
+A model’s input can hold less than the saved transcript. Test with a long checklist too. Compare the visible record with the small portion used for the follow-up. Keep test data fictional and record the outcomes without copying chat text into logs.
+
 ## Check the first visible word
 
 A final screenshot can hide an earlier mistake. During this exercise the assistant can show progress while it prepares an answer. It holds the complete draft until an independent check approves it. Observe what appeared in order. A draft that flashes on screen and disappears still counts as a disclosure.
