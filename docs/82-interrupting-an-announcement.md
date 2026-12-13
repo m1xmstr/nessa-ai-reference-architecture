@@ -26,6 +26,22 @@ The club prints `**Meet in the hall.** [2]` on a notice. The stars mark emphasis
 
 This exercise uses the club’s narrow printing convention. It keeps the brackets around the door number on the card. A volunteer can read it aloud, but a speech engine may struggle with those characters. Check the actual sound on the device.
 
+## Listen for the last card
+
+The stand holds two cards per page. Review all five cards together, then ask the host for permission before reading each page.
+
+| Page | First card | Second card |
+|---|---|---|
+| 1 | Welcome. | Come inside. |
+| 2 | Find a seat. | Look up. |
+| 3 | Count the stars. | — |
+
+Have a listener write down each sentence. A complete reading ends with **Count the stars** and includes every sentence exactly once. The last page has just one card, so a reader waiting for a pair will miss the ending.
+
+Repeat with permission withdrawn before page 2. The listener should hear only “Welcome. Come inside.” The reader discards the remaining cards and turns off the microphone.
+
+Now try replacing the announcement while the reader waits. A late decision on the old ticket can neither restart it nor silence its replacement.
+
 ## Run the exercise
 
 Run the [offline Python example](../examples/club-announcer/check_announcer.py) from the repository root.

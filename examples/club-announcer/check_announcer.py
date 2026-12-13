@@ -89,6 +89,27 @@ class Booth:
         self.heard.append(line)
         return True
 
+    def read_pages(self, ticket, may_read):
+        """The stand holds two cards. Ask before each page, including the last."""
+        if ticket != self.ticket or not self.queue:
+            return False
+        for page in count(1):
+            try:
+                permitted = may_read(page)
+            except TimeoutError:
+                permitted = False
+            # The host may have interrupted while we waited for permission.
+            if ticket != self.ticket:
+                return False
+            if permitted is not True:
+                self.close()
+                return False
+            for _ in range(2):
+                if not self.play_next(ticket):
+                    return False
+                if not self.queue:
+                    return True
+
 
 def allow(lines):
     return True
@@ -191,6 +212,57 @@ class AnnouncerChecks(unittest.TestCase):
         self.assertFalse(self.booth.play_next(first))
         self.assertTrue(self.booth.play_next(second))
         self.assertEqual(self.booth.heard, ["Welcome.", "Meet in the hall."])
+
+    def test_last_page_can_hold_a_single_card(self):
+        ticket = self.turn()
+        notice = ["**Welcome.**", "Come inside.", "Find a seat.", "Look up.", "Count the stars. [1]"]
+        self.assertTrue(self.booth.receive(ticket, notice, allow))
+        pages = []
+
+        def permit(page):
+            pages.append(page)
+            return True
+
+        self.assertTrue(self.booth.read_pages(ticket, permit))
+        self.assertFalse(self.booth.read_pages(ticket, permit))
+        self.assertEqual(pages, [1, 2, 3])
+        self.assertEqual(self.booth.heard,
+                         ["Welcome.", "Come inside.", "Find a seat.", "Look up.", "Count the stars."])
+
+    def test_losing_permission_at_a_page_break_stops_the_reader(self):
+        ticket = self.turn()
+        self.booth.receive(ticket, ["Welcome.", "Come inside.", "Look up."], allow)
+        self.assertFalse(self.booth.read_pages(ticket, lambda page: page == 1))
+        self.assertEqual(self.booth.heard, ["Welcome.", "Come inside."])
+        self.assertFalse(self.booth.listening)
+        self.assertFalse(self.booth.queue)
+
+    def test_missing_page_permission_keeps_the_first_card_silent(self):
+        def timeout(page):
+            raise TimeoutError
+
+        for check in (timeout, lambda page: "pending"):
+            self.booth.enter("host", "live", consent=True)
+            ticket = self.turn()
+            self.booth.receive(ticket, ["Welcome."], allow)
+            self.assertFalse(self.booth.read_pages(ticket, check))
+            self.assertFalse(self.booth.heard)
+            self.assertFalse(self.booth.listening)
+
+    def test_a_late_page_decision_cannot_change_a_replacement_announcement(self):
+        old = self.turn()
+        self.booth.receive(old, ["Welcome.", "Find a friend.", "Meet outside."], allow)
+
+        def interrupt(page):
+            if page == 1:
+                return True
+            new = self.turn()
+            self.booth.receive(new, ["Meet in the hall."], allow)
+            return False
+
+        self.assertFalse(self.booth.read_pages(old, interrupt))
+        self.assertTrue(self.booth.read_pages(self.booth.ticket, lambda page: True))
+        self.assertEqual(self.booth.heard, ["Welcome.", "Find a friend.", "Meet in the hall."])
 
     def test_delayed_transcript_cannot_start_a_reply(self):
         old = self.booth.start_turn()
