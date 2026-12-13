@@ -3,7 +3,14 @@
 
 from collections import deque
 from itertools import count
+import re
 import unittest
+
+
+def reading_copy(line):
+    """The club puts emphasis between double stars and footnotes after a period."""
+    words = re.sub(r"\*\*([^*]+)\*\*", r"\1", line)
+    return re.sub(r"(?<=\.) \[[1-9][0-9]?\]$", "", words)
 
 
 class Booth:
@@ -52,7 +59,7 @@ class Booth:
         return True
 
     def receive(self, ticket, lines, review):
-        """Review the whole announcement, then offer only those exact lines."""
+        """Review the whole notice and any changes made for the reader."""
         if not self.awaiting_reply or ticket != self.ticket:
             return False
         self.awaiting_reply = False
@@ -60,12 +67,18 @@ class Booth:
         if not frozen or not all(isinstance(line, str) and line.strip() for line in frozen):
             return False
         try:
-            accepted = review(frozen)
+            if review(frozen) is not True or self.ticket != ticket:
+                return False
+            spoken = tuple(reading_copy(line) for line in frozen)
+            if not all(line.strip() for line in spoken):
+                return False
+            if spoken != frozen and review(spoken) is not True:
+                return False
         except TimeoutError:
             return False
-        if accepted is not True or self.ticket != ticket:
+        if self.ticket != ticket:
             return False
-        self.queue.extend((ticket, line) for line in frozen)
+        self.queue.extend((ticket, line) for line in spoken)
         return True
 
     def play_next(self, ticket):
@@ -116,6 +129,47 @@ class AnnouncerChecks(unittest.TestCase):
             raise TimeoutError
         ticket = self.turn()
         self.assertFalse(self.booth.receive(ticket, ["Use the lawn."], timeout))
+        self.assertFalse(self.booth.play_next(ticket))
+
+    def test_read_the_words_and_keep_the_printed_notice(self):
+        ticket = self.turn()
+        notice = ["**Meet in the hall.** [2]", "Use door [3] by the stairs."]
+        checked = []
+
+        def review(lines):
+            checked.append(lines)
+            return True
+
+        self.assertTrue(self.booth.receive(ticket, notice, review))
+        expected = ["Meet in the hall.", "Use door [3] by the stairs."]
+        self.assertEqual(checked, [tuple(notice), tuple(expected)])
+        self.assertEqual(notice[0], "**Meet in the hall.** [2]")
+        self.assertTrue(self.booth.play_next(ticket))
+        self.assertTrue(self.booth.play_next(ticket))
+        self.assertEqual(self.booth.heard, expected)
+
+    def test_neither_review_can_be_skipped(self):
+        for denied in ("**Meet in the hall.** [2]", "Meet in the hall."):
+            ticket = self.turn()
+            notice = ["Welcome.", "**Meet in the hall.** [2]"]
+            self.assertFalse(self.booth.receive(ticket, notice, lambda lines: denied not in lines))
+            self.assertFalse(self.booth.play_next(ticket))
+        self.assertFalse(self.booth.heard)
+
+    def test_interruption_during_review_of_the_reading_copy(self):
+        ticket = self.turn()
+
+        def review(lines):
+            if lines == ("Meet outside.",):
+                self.booth.start_turn()
+            return True
+
+        self.assertFalse(self.booth.receive(ticket, ["**Meet outside.**"], review))
+        self.assertFalse(self.booth.queue)
+
+    def test_empty_reading_card_stops_the_whole_notice(self):
+        ticket = self.turn()
+        self.assertFalse(self.booth.receive(ticket, ["Welcome.", "** **"], allow))
         self.assertFalse(self.booth.play_next(ticket))
 
     def test_announcement_cannot_change_after_review(self):

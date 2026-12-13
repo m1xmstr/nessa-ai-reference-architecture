@@ -15,6 +15,17 @@ One person plays the host, one reviews announcements and one reads them aloud. G
 
 Repeat with the interruption **during review**. Even if the reviewer eventually approves ticket 1, the reader should have no cards from it.
 
+## Give the reader a copy
+
+The club prints `**Meet in the hall.** [2]` on a notice. The stars mark emphasis. The number points to a footnote about the room change. The next line says `Use door [3] by the stairs.` That number matters to anyone looking for the door.
+
+1. Ask the reviewer to check the full printed notice. Keep the original on the board.
+2. Make a reading copy. Remove the paired stars and the footnote after the period. Keep the door number. The reader should still be silent.
+3. Ask the reviewer to check the complete reading copy. If approved, the audience should hear “Meet in the hall. Use door three by the stairs.”
+4. Repeat with the reviewer declining the second copy. No part of the notice should play. Repeat once more with the host interrupting during that second check.
+
+This exercise uses the club’s narrow printing convention. It keeps the brackets around the door number on the card. A volunteer can read it aloud, but a speech engine may struggle with those characters. Check the actual sound on the device.
+
 ## Run the exercise
 
 Run the [offline Python example](../examples/club-announcer/check_announcer.py) from the repository root.
@@ -35,6 +46,8 @@ The exercise uses paper labels and invented permissions. It needs no packages, m
 | A connection drops and the host rejoins | An old answer cannot play in the new session. |
 
 ## Where the paper test stops
+
+Compare a fixed voice sample with a full announcement on the same device. If the sample plays but the announcement fails, test one plain sentence, then add emphasis, a second line and a footnote one at a time. Listen through the last word. A working sample alone cannot tell you whether the host can hear a complete answer.
 
 On a real device, an audio buffer may hold sound after a request has been cancelled. Check both the browser’s microphone indicator and the speaker. Use a made-up announcement, interrupt it mid-sentence, switch tabs, and repeat after a disconnect. Watch for unexpected recording after exit, echoes that trigger a new turn and sounds that start after cancellation. Try small phone speakers as well as headphones.
 
