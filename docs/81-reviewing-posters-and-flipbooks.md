@@ -18,6 +18,16 @@ Give a volunteer three cards marked **east**, **high** and **west**. Together th
 | Withdraw permission during review | Even an approved drawing stays off the shelf. |
 | Show another member the receipt number | They cannot collect the work or cancel the order. |
 
+## Finish the second order first
+
+The artist and the illustrator both have permission to order flipbooks. The artist orders a moonrise. The illustrator orders the same three cards in reverse for a moonset. The reviewer steps away while both sets are drawn.
+
+1. Seal each set in an envelope marked with its receipt number. Both shelves should still be empty. Even the artist cannot preview the moonrise.
+2. Have the reviewer open the moonset envelope first. Once all three cards pass, only the illustrator can collect them. The artist cannot collect or cancel that order, even with the receipt.
+3. Have the artist cancel as the reviewer approves the last moonrise card. The reviewer must discard the set. Calling the same number again should leave the artist’s shelf empty.
+
+This is a paper simulation of asynchronous review. Drawing can continue while an earlier order waits. Checking the shelves only at the end would miss a preview that appeared before review.
+
 ## Close the drawing table and leave the shelf open
 
 Once the artist’s reviewed flipbook is on the shelf, pause new flipbook orders. The artist can still collect it while their permission lasts. A second order should get a clear answer such as “New flipbook orders are paused. No order was placed.” A description of the Moon would leave the artist guessing whether a video was coming.
@@ -32,7 +42,7 @@ From the repository root, use Python 3 to run the [offline exercise](../examples
 python3 examples/club-gallery/check_gallery.py -v
 ```
 
-The exercise uses invented labels and predetermined review decisions. It checks order, permission changes, missing decisions, cancellation and collection. It never reads media or contacts a service. The labels cannot detect unsafe imagery. The exercise makes no claim about availability in a live product.
+The exercise uses invented labels and predetermined review decisions. In the delayed review tests, `draw_next` fills an envelope and `review_order` opens it later. The tests run in a single process, choose the order of events and never read media or contact a service. The labels cannot detect unsafe imagery. The exercise makes no claim about availability in a live product.
 
 ## Translate the lesson to real media
 

@@ -13,12 +13,17 @@ class Gallery:
 
     def __init__(self, review):
         self.review = review
-        self.allowed = {"artist": {"poster", "flipbook"}, "helper": {"poster"}}
+        self.allowed = {
+            "artist": {"poster", "flipbook"},
+            "illustrator": {"poster", "flipbook"},
+            "helper": {"poster"},
+        }
         self.accepting = set(self.pieces)
         self.numbers = count(1)
         self.line = deque()
         self.receipts = {}
         self.discarded = set()
+        self.envelopes = {}
         self.shelf = {}
 
     def approved(self, label):
@@ -41,10 +46,10 @@ class Gallery:
 
     def eligible(self, ticket):
         member, kind = self.receipts[ticket]
-        return ticket not in self.discarded and kind in self.allowed[member]
+        return ticket not in self.discarded and kind in self.allowed.get(member, set())
 
-    def serve_next(self, draw):
-        """Draw one order. The test may cancel or withdraw access during drawing."""
+    def draw_next(self, draw):
+        """Place a complete set of cards in a sealed envelope for the reviewer."""
         while self.line:
             ticket = self.line.popleft()
             if not self.eligible(ticket):
@@ -53,14 +58,29 @@ class Gallery:
             result = draw(kind)
             # A description such as "sky" has three letters but supplies no cards.
             pages = tuple(result) if isinstance(result, (list, tuple)) else ()
-            complete = len(pages) == self.pieces[kind]
-            reviewed = complete and self.eligible(ticket) and all(self.approved(page) for page in pages)
-            # Permission can change while the reviewer is looking at the pages.
-            if reviewed and self.eligible(ticket):
-                self.shelf[ticket] = pages
+            if len(pages) == self.pieces[kind] and self.eligible(ticket):
+                self.envelopes[ticket] = pages
             else:
                 self.discarded.add(ticket)
+            return ticket
+
+    def review_order(self, ticket):
+        """Review one envelope. A late or repeated call cannot reopen an order."""
+        pages = self.envelopes.pop(ticket, None)
+        if pages is None:
             return
+        reviewed = self.eligible(ticket) and all(self.approved(page) for page in pages)
+        # Permission or cancellation can change while the reviewer checks a card.
+        if reviewed and self.eligible(ticket):
+            self.shelf[ticket] = pages
+        else:
+            self.discarded.add(ticket)
+
+    def serve_next(self, draw):
+        """For exercises where the reviewer is already at the table."""
+        ticket = self.draw_next(draw)
+        if ticket is not None:
+            self.review_order(ticket)
 
     def check_owner(self, member, ticket):
         if ticket not in self.receipts or self.receipts[ticket][0] != member:
@@ -69,6 +89,7 @@ class Gallery:
     def cancel(self, member, ticket):
         self.check_owner(member, ticket)
         self.discarded.add(ticket)
+        self.envelopes.pop(ticket, None)
         self.shelf.pop(ticket, None)
 
     def collect(self, member, ticket):
@@ -81,7 +102,7 @@ class Gallery:
 class ClubExamples(unittest.TestCase):
     def setUp(self):
         # These labels stand in for decisions made by a separate reviewer.
-        self.gallery = Gallery(lambda label: label in {"moonrise", "sketch", "east", "high", "west"})
+        self.gallery = Gallery(lambda label: label in {"moonrise", "moonset", "sketch", "east", "high", "west"})
         self.pages = ("east", "high", "west")
 
     def test_reviewed_orders_stay_in_order(self):
@@ -93,6 +114,53 @@ class ClubExamples(unittest.TestCase):
             self.gallery.collect("artist", second)
         self.gallery.serve_next(lambda kind: self.pages)
         self.assertEqual(self.gallery.collect("artist", second), self.pages)
+
+    def test_delayed_reviews_can_finish_out_of_order(self):
+        first = self.gallery.request("artist", "flipbook", "moonrise")
+        second = self.gallery.request("illustrator", "flipbook", "moonset")
+        self.gallery.draw_next(lambda _: self.pages)
+        self.gallery.draw_next(lambda _: self.pages[::-1])
+        self.assertFalse(self.gallery.shelf)
+        with self.assertRaises(LookupError):
+            self.gallery.collect("artist", first)
+        with self.assertRaises(LookupError):
+            self.gallery.cancel("artist", second)
+
+        self.gallery.review_order(second)
+        self.assertEqual(self.gallery.collect("illustrator", second), self.pages[::-1])
+        with self.assertRaises(LookupError):
+            self.gallery.collect("artist", second)
+        self.assertNotIn(first, self.gallery.shelf)
+        self.gallery.review_order(first)
+        self.assertEqual(self.gallery.collect("artist", first), self.pages)
+
+    def test_withdrawal_while_waiting_for_review(self):
+        for member, action in (("artist", "cancel"), ("illustrator", "revoke")):
+            with self.subTest(action=action):
+                ticket = self.gallery.request(member, "flipbook", "moonrise")
+                self.gallery.draw_next(lambda _: self.pages)
+                if action == "cancel":
+                    self.gallery.cancel(member, ticket)
+                else:
+                    del self.gallery.allowed[member]
+                self.gallery.review_order(ticket)
+                self.assertNotIn(ticket, self.gallery.envelopes)
+                self.assertNotIn(ticket, self.gallery.shelf)
+
+    def test_cancel_as_the_last_card_is_approved(self):
+        ticket = self.gallery.request("artist", "flipbook", "moonrise")
+        self.gallery.draw_next(lambda _: self.pages)
+
+        def reviewer(page):
+            if page == "west":
+                self.gallery.cancel("artist", ticket)
+            return True
+
+        self.gallery.review = reviewer
+        self.gallery.review_order(ticket)
+        self.gallery.review_order(ticket)
+        self.assertNotIn(ticket, self.gallery.envelopes)
+        self.assertNotIn(ticket, self.gallery.shelf)
 
     def test_activity_permissions(self):
         for member, kind in [("guest", "poster"), ("helper", "flipbook"), ("artist", "unknown")]:
