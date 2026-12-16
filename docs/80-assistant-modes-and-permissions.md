@@ -59,6 +59,24 @@ Two volunteers borrow the telescope on different nights. Both have permission to
 
 A model’s input can hold less than the saved transcript. Test with a long checklist too. Compare the visible record with the small portion used for the follow-up. Keep test data fictional and record the outcomes without copying chat text into logs.
 
+## Count the space left for a reply
+
+Give Priya a paper model with a context window of 40 tokens. Cover 29 spaces with instructions, recent chat and the new question. The answer can use at most 11 spaces. In this exercise the club also counts answer tokens against a weekly allowance.
+
+| Weekly allowance left | Room for this answer |
+|---|---|
+| 3 tokens | 3 tokens |
+| 0 tokens | 0 tokens |
+| No weekly quota | 11 tokens |
+
+Now add 6 tokens of background to the question. Even without a weekly quota, the answer has only 5 spaces left. Ask which problem a shorter question can solve and which one requires a fresh allowance.
+
+## Check the first menu after sign-in
+
+Try the [poster and flipbook exercise](81-reviewing-posters-and-flipbooks.md) on a shared tablet. The artist may order either item. The helper may order only posters. When both drawing tables are ready, sign out as the artist and sign in as the helper. Only the poster should appear among the actions available to start.
+
+Pause the poster table and refresh. The helper now has no available orders even with no weekly quota. Reopen the table, then withdraw the helper’s permission while the poster form is open. Confirming that stale form must leave the queue empty. Check the order record separately from the menu.
+
 ## Check the first visible word
 
 A final screenshot can hide an earlier mistake. For a public notice, the club holds the complete draft until an independent check approves it. Observe what appeared in order. A draft that flashes on screen and disappears still counts as a disclosure.
@@ -93,6 +111,6 @@ From the repository root, run the [offline example](../examples/model-access/che
 python3 examples/model-access/check_examples.py -v
 ```
 
-Fifteen tests check invented observations, including a mislabeled guide answer, a late approval, a simulated typing effect and a save credited to the wrong volunteer. Counts alone cannot detect a changed word or prove what a real service stored. In an isolated trial, compare the actual fictional text on both screens and reopen history with each test account. Keep only the counts, decisions and event order in the test record.
+The tests use invented observations, including a stale menu, a mislabeled guide answer, a late approval, a simulated typing effect and a save credited to the wrong volunteer. Counts alone cannot detect a changed word or prove what a real service stored. In an isolated trial, compare the actual fictional text on both screens and reopen history with each test account. Keep only the counts, decisions and event order in the test record.
 
 [Family AI safety patterns](FAMILY_AI_SAFETY_PATTERNS.md) · [Current product boundary](CURRENT_PRODUCT_BOUNDARY.md)

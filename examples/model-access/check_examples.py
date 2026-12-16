@@ -4,6 +4,22 @@
 import unittest
 
 
+def reply_room(*, context, used, weekly_remaining):
+    """Count spaces on the club's paper model. Only None means no weekly quota."""
+    counts = (context, used) if weekly_remaining is None else (context, used, weekly_remaining)
+    if any(type(n) is not int or n < 0 for n in counts) or used > context:
+        raise ValueError("Check the token counts and whether the question fits")
+    room = context - used
+    return room if weekly_remaining is None else min(room, weekly_remaining)
+
+
+def check_gallery_menu(*, granted, ready, shown):
+    """Compare observed actions against this volunteer's grant and table availability."""
+    expected = {"poster", "flipbook"}.intersection(granted, ready)
+    if set(shown) != expected:
+        raise ValueError("Recheck the volunteer and which drawing tables are open")
+
+
 def check_observation(*, allowed, review, events, source="model"):
     """Compare an expected permission and review result with observed events."""
     trace = tuple(events)
@@ -61,6 +77,34 @@ def check_live_preview(*, volunteer, samples, ending, temporary=False):
     elif ending not in (("approved", ("saved_pair", volunteer), "saved_label"),
                         ("approved", "save_unconfirmed")):
         raise ValueError("Confirm a complete exchange for this volunteer before showing Saved")
+
+
+class ClubLimits(unittest.TestCase):
+    def test_quota_and_space_are_independent(self):
+        for used, left, expected in [(29, 3, 3), (29, 0, 0), (29, None, 11), (35, None, 5), (40, 12, 0)]:
+            with self.subTest(used=used, left=left):
+                self.assertEqual(reply_room(context=40, used=used, weekly_remaining=left), expected)
+
+    def test_invalid_counts_cannot_lift_a_limit(self):
+        for used, left in [(41, None), (-1, 2), (29, -1), (29, False)]:
+            with self.subTest(used=used, left=left), self.assertRaises(ValueError):
+                reply_room(context=40, used=used, weekly_remaining=left)
+
+    def test_account_switch_requires_a_fresh_menu(self):
+        both = {"poster", "flipbook"}
+        check_gallery_menu(granted=both, ready=both, shown=both)
+        check_gallery_menu(granted={"poster"}, ready=both, shown={"poster"})
+        with self.assertRaises(ValueError):
+            check_gallery_menu(granted={"poster"}, ready=both, shown=both)
+
+    def test_paused_table_and_revoked_grant(self):
+        check_gallery_menu(granted={"poster"}, ready={"flipbook"}, shown=set())
+        with self.assertRaises(ValueError):
+            check_gallery_menu(granted={"poster"}, ready={"flipbook"}, shown={"poster"})
+        check_gallery_menu(granted=set(), ready={"poster"}, shown=set())
+        check_observation(allowed=False, review=None, events=["declined"])
+        with self.assertRaises(ValueError):
+            check_observation(allowed=False, review=None, events=["queued", "declined"])
 
 
 class ScienceClubExamples(unittest.TestCase):
