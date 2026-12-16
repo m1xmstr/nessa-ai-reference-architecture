@@ -61,7 +61,31 @@ A model’s input can hold less than the saved transcript. Test with a long chec
 
 ## Check the first visible word
 
-A final screenshot can hide an earlier mistake. During this exercise the assistant can show progress while it prepares an answer. It holds the complete draft until an independent check approves it. Observe what appeared in order. A draft that flashes on screen and disappears still counts as a disclosure.
+A final screenshot can hide an earlier mistake. For a public notice, the club holds the complete draft until an independent check approves it. Observe what appeared in order. A draft that flashes on screen and disappears still counts as a disclosure.
+
+## Watch a private rehearsal
+
+Priya also wants to see her packing reminder take shape. Let her preview reviewed sentences while the assistant is still writing. Keep this rehearsal away from the mailing tool. Use a made-up reminder with eight words.
+
+> Bring binoculars and pencils. Meet Saturday at dusk.
+
+Ask one volunteer to watch the writer and another to watch Priya’s screen. Pause the writer after word five. What can Priya read before anyone releases the pause?
+
+| Words written | Words approved so far | Words visible | What Priya can read |
+|---:|---:|---:|---|
+| 3 | 0 | 0 | A progress message only |
+| 5 | 4 | 4 | Bring binoculars and pencils. |
+| 8 | 8 | 8 | Both sentences |
+
+The decisive observation is that the writer produced three more words **after** Priya read the first sentence. For a control, let the writer finish all eight words before showing the first four. The two screens look identical at the end. Only the first trial demonstrates live generation.
+
+Have the reviewer check the whole exchange before saving. Priya should see **Saved** only after her account has a complete question and answer. Reopen the conversation as Priya, then as Eli, who also has permission to try the experiment. Only Priya should find it. Repeat in temporary mode and verify that neither volunteer gets a new history entry.
+
+Now stop the writer during the pause or withdraw permission. The preview should clear and the saved conversation should stay unchanged. If confirmation goes missing after a save, tell Priya to check history before trying again. A missing confirmation leaves the outcome uncertain.
+
+An early sentence can reveal something sensitive even when the full draft would fail review. Use a rehearsal only when the approved portion is safe on its own and in context. Keep the complete review before display for material that needs it.
+
+## Run the checks
 
 From the repository root, run the [offline example](../examples/model-access/check_examples.py) with Python 3.
 
@@ -69,6 +93,6 @@ From the repository root, run the [offline example](../examples/model-access/che
 python3 examples/model-access/check_examples.py -v
 ```
 
-Nine tests check invented observations, including a mislabeled guide answer, a late approval and text that vanished before the final screen. They exercise the example checker only. To assess a real assistant, repeat the matrix in an isolated test environment and compare the expected outcome with what the user saw and whether generation actually started. Record the decision and event order without collecting draft text.
+Fifteen tests check invented observations, including a mislabeled guide answer, a late approval, a simulated typing effect and a save credited to the wrong volunteer. Counts alone cannot detect a changed word or prove what a real service stored. In an isolated trial, compare the actual fictional text on both screens and reopen history with each test account. Keep only the counts, decisions and event order in the test record.
 
 [Family AI safety patterns](FAMILY_AI_SAFETY_PATTERNS.md) · [Current product boundary](CURRENT_PRODUCT_BOUNDARY.md)
