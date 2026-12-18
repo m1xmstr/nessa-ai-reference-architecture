@@ -34,6 +34,20 @@ Once the artist’s reviewed flipbook is on the shelf, pause new flipbook orders
 
 Try handing the reviewer the word **sky**. A careless program can count its three letters as three cards. The exercise checks for a collection of cards before counting them. For a real video, verify that the file plays and passes review before offering it for pickup.
 
+## Explain why the shelf is empty
+
+The club asks for “a cyclist crossing a bridge.” A cyclist is a person, even if the description never uses the word *person*. Give the artist an anonymous wide shot of a helmeted rider. Keep the original words on the receipt. Review both the request and the drawing instructions. If the artist received a sketch or specific directions, preserve them for review.
+
+Repeat the order three times. Each time, leave the shelf empty for a different reason.
+
+| What happened | What the requester should hear |
+|---|---|
+| The reviewer saw a bystander’s face on the middle card, which the club’s privacy rule excludes. | “The finished drawing includes a visible face. Try a wider view.” |
+| The middle card never reached the reviewer. | “We couldn’t check the complete set. Please try again.” |
+| The artist’s permission expired before pickup. | “Check your access before trying again.” |
+
+Only the first reviewer saw content that broke the club rule. If the system records only a failed order, say the drawing could not be released. Avoid guessing which person or picture caused the failure.
+
 ## Run the example
 
 From the repository root, use Python 3 to run the [offline exercise](../examples/club-gallery/check_gallery.py).
