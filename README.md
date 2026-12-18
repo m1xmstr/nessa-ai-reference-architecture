@@ -17,6 +17,10 @@ TryNessa AI is a private family-focused AI platform built around a simple princi
 >
 > Matt Faust, 2026-05-03
 
+## Try the family tools
+
+[Get ready for telescope night in one hour](docs/84-get-ready-for-telescope-night.md). Turn a fictional school note into a checklist, see how a ten-minute delay changes the evening, and rehearse two questions about the exhibit.
+
 ## Evaluating private models — December 12, 2026
 
 [Check a model before changing a shared assistant](docs/78-private-model-evaluation.md). A fictional science club counts the files it still needs, tests a faster model against ten charts and catches a mistake that would have misled a student.

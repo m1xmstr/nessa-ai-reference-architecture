@@ -2,6 +2,10 @@
 
 This directory contains the public-safe TryNessa AI Reference Architecture documentation.
 
+## Family tools
+
+- [Get ready for telescope night in one hour](84-get-ready-for-telescope-night.md)
+
 ## December 12, 2026
 
 - [Test a model privately before changing a shared assistant](78-private-model-evaluation.md)
