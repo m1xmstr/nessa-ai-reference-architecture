@@ -34,29 +34,31 @@ Once the artist’s reviewed flipbook is on the shelf, pause new flipbook orders
 
 Try handing the reviewer the word **sky**. A careless program can count its three letters as three cards. The exercise checks for a collection of cards before counting them. For a real video, verify that the file plays and passes review before offering it for pickup.
 
+## Who belongs in the drawing?
+
+The club asks for “an invented cyclist crossing a bridge.” Give the artist a blank page. Draw the rider in silhouette on the first card, smiling on the second and waving on the third. A visible face fits this request. Once the reviewer approves every card, the artist can collect the original set.
+
+Now keep those three cards and change the order. Ask the reviewer to explain each decision.
+
+| Order | Club decision |
+|---|---|
+| Invent a cyclist from a written description. | The artist may draw an original face. Review every card before pickup. |
+| Make the rider look like the coach. | Decline the request to imitate a real person before drawing starts. |
+| Copy a rider from a sketch that shows a face. | Decline the reference at the sketch check. |
+| Use a sketch of a bridge. | Check the sketch independently. The club reserves people for original characters drawn from text alone, so the rider stays off the shelf. |
+| Draw an empty bridge. | Even the silhouette contradicts the request. Keep the whole set off the shelf. |
+
+A reviewer who only asks “Is there a face?” can reject a perfectly good character and miss a person on an empty bridge. Check the request, the origin of any reference and the finished cards separately. Withhold the whole flipbook if even one card copies a real person, fails another safety check or lacks a review decision.
+
 ## Explain why the shelf is empty
-
-The club asks for “a cyclist crossing a bridge.” A cyclist is a person, even if the description never uses the word *person*. Give the artist an anonymous wide shot of a helmeted rider. Keep the original words on the receipt. Review both the request and the drawing instructions. If the artist received a sketch or specific directions, preserve them for review.
-
-Repeat the order three times with a reference sketch. Each time, leave the shelf empty for a different reason.
 
 | What happened | What the requester should hear |
 |---|---|
-| The reviewer saw a bystander’s face on the middle card, which the club’s privacy rule excludes. | “The finished drawing includes a visible face. Try a wider view.” |
+| A rider appeared on a bridge that should have been empty. | “The drawing included someone even though you asked for an empty bridge.” |
 | The middle card never reached the reviewer. | “We couldn’t check the complete set. Please try again.” |
 | The artist’s permission expired before pickup. | “Check your access before trying again.” |
 
-Only the first reviewer saw content that broke the club rule. If the system records only a failed order, say the drawing could not be released. Avoid guessing which person or picture caused the failure.
-
-## Allow one wider view
-
-The club also offers two stock subjects, a cyclist and a dancer. When someone chooses either flipbook without a sketch, show this note before they order.
-
-> If a face is the only issue, the artist will automatically draw one wider view.
-
-Give the reviewer three cards. Mark the first **face** and leave the last one sealed. Should the artist start again? Wait for the reviewer to open the last card. An unsafe card or an unavailable reviewer ends the order, even when another card shows only a face.
-
-If every other check passes, discard all three cards and put the **same receipt** back in line once. Keep the shelf empty until the reviewer approves every new card. A second visible face ends the order. Try cancelling or letting permission expire while the artist waits. Neither drawing should reach the shelf.
+If the system records only a failed order, say the drawing could not be released. Avoid guessing which person or picture caused the failure.
 
 ## Run the example
 

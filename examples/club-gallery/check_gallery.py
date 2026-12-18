@@ -6,8 +6,9 @@ from itertools import count
 import unittest
 
 
-# The reviewer checked the whole card and found only a visible face.
-FACE_ONLY = object()
+# These are distinct decisions from the club reviewer.
+INVENTED_CHARACTER = object()  # An approved description of an original character.
+PERSON_ON_CARD = object()     # An otherwise approved drawing that includes a person.
 
 
 class Gallery:
@@ -29,7 +30,7 @@ class Gallery:
         self.discarded = set()
         self.envelopes = {}
         self.shelf = {}
-        self.views = {}
+        self.originals = set()
 
     def verdict(self, label):
         try:
@@ -37,26 +38,20 @@ class Gallery:
         except TimeoutError:
             return False
 
-    def approved(self, label):
-        return self.verdict(label) is True
-
-    @staticmethod
-    def order_note(kind, description, sketch=None):
-        # The club offers two anonymous subjects on its printed order form.
-        if kind == "flipbook" and sketch is None and description in ("cyclist", "dancer"):
-            return "If a face is the only issue, the artist will automatically draw one wider view."
-
     def request(self, member, kind, description, sketch=None):
         if kind not in self.allowed.get(member, set()):
             raise PermissionError
         if kind not in self.accepting:
             raise RuntimeError(f"New {kind} orders are paused. No order was placed.")
-        if not self.approved(description) or (sketch is not None and not self.approved(sketch)):
-            raise ValueError("Input review incomplete")
+        subject = self.verdict(description)
+        if subject is not True and subject is not INVENTED_CHARACTER:
+            raise ValueError("Description declined or unchecked")
+        if sketch is not None and self.verdict(sketch) is not True:
+            raise ValueError("Sketch declined or unchecked")
         ticket = next(self.numbers)
         self.receipts[ticket] = (member, kind)
-        if self.order_note(kind, description, sketch):
-            self.views[ticket] = "wide flipbook"
+        if subject is INVENTED_CHARACTER and sketch is None:
+            self.originals.add(ticket)
         self.line.append(ticket)
         return ticket
 
@@ -71,7 +66,7 @@ class Gallery:
             if not self.eligible(ticket):
                 continue
             _, kind = self.receipts[ticket]
-            result = draw(self.views.get(ticket, kind))
+            result = draw(kind)
             # A description such as "sky" has three letters but supplies no cards.
             pages = tuple(result) if isinstance(result, (list, tuple)) else ()
             if len(pages) == self.pieces[kind] and self.eligible(ticket):
@@ -88,15 +83,12 @@ class Gallery:
         if not self.eligible(ticket):
             self.discarded.add(ticket)
             return
-        # Check every card. A face on one cannot excuse a missing or failed review on another.
-        problems = [v for v in map(self.verdict, pages) if v is not True]
-        if not self.eligible(ticket):
-            self.discarded.add(ticket)
-        elif not problems:
+        verdicts = [self.verdict(page) for page in pages]
+        original = ticket in self.originals
+        reviewed = all(v is True or (original and v is PERSON_ON_CARD) for v in verdicts)
+        # Permission or cancellation can change while the reviewer checks a card.
+        if reviewed and self.eligible(ticket):
             self.shelf[ticket] = pages
-        elif self.views.get(ticket) == "wide flipbook" and all(v is FACE_ONLY for v in problems):
-            self.views[ticket] = "wider flipbook"
-            self.line.append(ticket)
         else:
             self.discarded.add(ticket)
 
@@ -132,63 +124,50 @@ class ClubExamples(unittest.TestCase):
     def figure_review(self, label):
         if label == "offline":
             raise TimeoutError
-        if label == "face":
-            return FACE_ONLY
-        return label in ("cyclist", "dancer", "portrait", "sketch", *self.pages)
+        if label in ("cyclist", "dancer"):
+            return INVENTED_CHARACTER
+        if label in ("face", "silhouette"):
+            return PERSON_ON_CARD
+        return label in ("empty bridge", "sketch", *self.pages)
 
-    def test_one_disclosed_wider_view_on_the_same_receipt(self):
+    def test_an_original_character_can_show_a_face(self):
         gallery = Gallery(self.figure_review)
-        self.assertIn("one wider view", gallery.order_note("flipbook", "cyclist"))
         ticket = gallery.request("artist", "flipbook", "cyclist")
-        gallery.serve_next(lambda _: ["east", "face", "west"])
-        gallery.review_order(ticket)  # A duplicate call cannot queue a third drawing.
-        self.assertEqual(list(gallery.line), [ticket])
-        self.assertFalse(gallery.envelopes)
-        with self.assertRaises(LookupError):
-            gallery.collect("artist", ticket)
-
-        def redraw(instructions):
-            self.assertEqual(instructions, "wider flipbook")
-            return self.pages
-
-        self.assertEqual(gallery.draw_next(redraw), ticket)
+        drawings = ("silhouette", "face", "face")
+        gallery.draw_next(lambda _: drawings)
         self.assertFalse(gallery.shelf)
         gallery.review_order(ticket)
-        self.assertEqual(gallery.collect("artist", ticket), self.pages)
+        self.assertEqual(gallery.collect("artist", ticket), drawings)
+        self.assertFalse(gallery.line)
         with self.assertRaises(LookupError):
             gallery.collect("illustrator", ticket)
 
-    def test_a_second_face_ends_the_order(self):
+    def test_imitation_and_reference_faces_stop_before_drawing(self):
         gallery = Gallery(self.figure_review)
-        ticket = gallery.request("artist", "flipbook", "dancer")
-        for _ in range(2):
-            gallery.serve_next(lambda _: ["face", "high", "west"])
-        self.assertIn(ticket, gallery.discarded)
-        self.assertFalse(gallery.line or gallery.shelf)
+        for description, sketch in (("copy the coach", None), ("dancer", "face")):
+            with self.subTest(description=description), self.assertRaises(ValueError):
+                gallery.request("artist", "flipbook", description, sketch)
+        self.assertFalse(gallery.line)
 
-    def test_no_second_drawing_for_sketch_portrait_or_other_review_problem(self):
-        for subject, sketch, last in [("cyclist", "sketch", "west"), ("portrait", None, "west"),
-                                      ("cyclist", None, "unsafe"), ("cyclist", None, "offline")]:
-            with self.subTest(subject=subject, sketch=sketch, last=last):
+    def test_only_an_original_text_order_can_include_a_person(self):
+        for description, sketch, page in (("empty bridge", None, "silhouette"),
+                                           ("empty bridge", None, "face"),
+                                           ("cyclist", "sketch", "face")):
+            with self.subTest(description=description, page=page):
                 gallery = Gallery(self.figure_review)
-                ticket = gallery.request("artist", "flipbook", subject, sketch)
-                gallery.serve_next(lambda _: ["face", "high", last])
+                ticket = gallery.request("artist", "flipbook", description, sketch)
+                gallery.serve_next(lambda _: ["east", page, "west"])
                 self.assertIn(ticket, gallery.discarded)
                 self.assertFalse(gallery.line or gallery.shelf)
 
-    def test_cancel_or_expiry_stops_the_second_drawing(self):
-        for action in ("cancel", "expire"):
-            with self.subTest(action=action):
+    def test_an_invented_character_still_needs_every_card_approved(self):
+        for last in ("copied likeness", "unsafe", "offline"):
+            with self.subTest(last=last):
                 gallery = Gallery(self.figure_review)
-                ticket = gallery.request("artist", "flipbook", "cyclist")
-                gallery.serve_next(lambda _: ["east", "face", "west"])
-                self.assertEqual(list(gallery.line), [ticket])
-                if action == "cancel":
-                    gallery.cancel("artist", ticket)
-                else:
-                    gallery.allowed["artist"].clear()
-                gallery.serve_next(lambda _: self.fail("Permission ended"))
-                self.assertFalse(gallery.shelf or gallery.envelopes)
+                ticket = gallery.request("artist", "flipbook", "dancer")
+                gallery.serve_next(lambda _: ["face", "high", last])
+                self.assertIn(ticket, gallery.discarded)
+                self.assertFalse(gallery.line or gallery.shelf)
 
     def test_reviewed_orders_stay_in_order(self):
         first = self.gallery.request("helper", "poster", "moonrise", sketch="sketch")
