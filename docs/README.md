@@ -4,6 +4,8 @@ This directory contains the public-safe TryNessa AI Reference Architecture docum
 
 ## Family tools
 
+- [Which answer would you send home?](85-two-answers-to-one-notice.md)
+
 - [Get ready for telescope night in one hour](84-get-ready-for-telescope-night.md)
 
 ## December 12, 2026

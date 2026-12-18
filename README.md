@@ -19,6 +19,8 @@ TryNessa AI is a private family-focused AI platform built around a simple princi
 
 ## Try the family tools
 
+[Which answer would you send home?](docs/85-two-answers-to-one-notice.md) Compare two reminders after a meeting moves. A correct subtraction can still leave a family at the wrong door.
+
 [Get ready for telescope night in one hour](docs/84-get-ready-for-telescope-night.md). Turn a fictional school note into a checklist, see how a ten-minute delay changes the evening, and rehearse two questions about the exhibit.
 
 ## Evaluating private models — December 12, 2026
