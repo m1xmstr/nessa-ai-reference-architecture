@@ -38,7 +38,7 @@ Try handing the reviewer the word **sky**. A careless program can count its thre
 
 The club asks for “a cyclist crossing a bridge.” A cyclist is a person, even if the description never uses the word *person*. Give the artist an anonymous wide shot of a helmeted rider. Keep the original words on the receipt. Review both the request and the drawing instructions. If the artist received a sketch or specific directions, preserve them for review.
 
-Repeat the order three times. Each time, leave the shelf empty for a different reason.
+Repeat the order three times with a reference sketch. Each time, leave the shelf empty for a different reason.
 
 | What happened | What the requester should hear |
 |---|---|
@@ -47,6 +47,16 @@ Repeat the order three times. Each time, leave the shelf empty for a different r
 | The artist’s permission expired before pickup. | “Check your access before trying again.” |
 
 Only the first reviewer saw content that broke the club rule. If the system records only a failed order, say the drawing could not be released. Avoid guessing which person or picture caused the failure.
+
+## Allow one wider view
+
+The club also offers two stock subjects, a cyclist and a dancer. When someone chooses either flipbook without a sketch, show this note before they order.
+
+> If a face is the only issue, the artist will automatically draw one wider view.
+
+Give the reviewer three cards. Mark the first **face** and leave the last one sealed. Should the artist start again? Wait for the reviewer to open the last card. An unsafe card or an unavailable reviewer ends the order, even when another card shows only a face.
+
+If every other check passes, discard all three cards and put the **same receipt** back in line once. Keep the shelf empty until the reviewer approves every new card. A second visible face ends the order. Try cancelling or letting permission expire while the artist waits. Neither drawing should reach the shelf.
 
 ## Run the example
 
