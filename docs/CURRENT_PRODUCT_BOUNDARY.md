@@ -1,6 +1,6 @@
-# Current TryNessa Product Boundary
+# TryNessa product snapshot · September 12, 2026
 
-Verified public wording as of September 12, 2026.
+This historical snapshot records the product and prices on that date. See [TryNessa plans](https://www.trynessa.com/pricing) for current offers.
 
 ## Ordinary signed-in experience
 

@@ -2,6 +2,12 @@
 
 This directory contains the public-safe TryNessa AI Reference Architecture documentation.
 
+## Start here
+
+- [Run the two-computer lab in your browser](https://m1xmstr.github.io/nessa-ai-reference-architecture/) or [check the decisions offline](83-two-club-computers.md).
+- [Explore the architecture diagrams](12-architecture-diagrams.md) and [hardware tradeoffs](14-hardware-and-model-lab.md).
+- [Browse the field guide and project history](../FIELD-GUIDE.md).
+
 ## Family tools
 
 - [Which answer would you send home?](85-two-answers-to-one-notice.md)

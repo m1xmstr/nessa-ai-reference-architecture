@@ -1,5 +1,7 @@
 # Which jobs fit on two computers?
 
+[Open the interactive lab](https://m1xmstr.github.io/nessa-ai-reference-architecture/) · [View the offline HTML](../examples/club-computers/index.html)
+
 After [moving telescope night indoors](82-interrupting-an-announcement.md), the science club wants a sky map for the projector. The host also needs to rehearse a private announcement and generate an illustrated sign pointing to the hall.
 
 In this fictional exercise, each job runs entirely on one computer. Each computer handles one club job at a time. The club keeps some free memory in reserve so volunteers can still use the computers.
