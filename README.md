@@ -2,9 +2,13 @@
 
 How do you run a private AI assistant across an OpenShift cluster and computers that people still use every day? These diagrams, sample manifests and offline tests explain how [TryNessa](https://www.trynessa.com/) approaches model placement, access and recovery.
 
-**[Try the interactive lab](https://m1xmstr.github.io/nessa-ai-reference-architecture/)** · [Architecture diagrams](docs/12-architecture-diagrams.md) · [Hardware choices](docs/14-hardware-and-model-lab.md) · [All guides](docs/README.md)
+**[Estimate local LLM memory](https://m1xmstr.github.io/nessa-ai-reference-architecture/memory/)** · [Two-computer lab](https://m1xmstr.github.io/nessa-ai-reference-architecture/) · [Architecture diagrams](docs/12-architecture-diagrams.md) · [Hardware choices](docs/14-hardware-and-model-lab.md) · [All guides](docs/README.md)
 
 [![The booth can spare 6 GiB and the hall 10 GiB. Can either computer draw a sky map that needs 13 GiB? Open the interactive lab.](examples/club-computers/memory.png)](https://m1xmstr.github.io/nessa-ai-reference-architecture/)
+
+## Can a longer chat run out of memory?
+
+A fictional 9 GiB model fits on a 16 GiB machine with 4 GiB reserved and 8,192 tokens cached. [Switch to 32,768 tokens](https://m1xmstr.github.io/nessa-ai-reference-architecture/memory/#16,9,4,1,32768,32,8,128,2) to see what changes. Adjust the model, try two chats at once or copy a link to your scenario. [See the math and run it offline](examples/llm-memory/).
 
 ## Try one change
 
