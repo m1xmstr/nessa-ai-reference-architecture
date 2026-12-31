@@ -1,0 +1,256 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLM memory calculator · Model weights, KV cache and context length</title>
+<meta name="description" content="Estimate RAM or VRAM for local AI inference. Compare context lengths and parallel chats with the same weights, share a scenario or run the calculator offline.">
+<link rel="canonical" href="https://m1xmstr.github.io/nessa-ai-reference-architecture/memory/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A 9 GiB model. A 16 GiB machine. Why does the long chat fail?">
+<meta property="og:description" content="Compare memory estimates for one short chat, one long chat, or two at once. Change the inputs and share a scenario.">
+<meta property="og:image" content="https://m1xmstr.github.io/nessa-ai-reference-architecture/memory/context.png">
+<meta property="og:image:alt" content="A fictional model needs 14 GiB at 8,192 tokens and 17 GiB at 32,768 tokens, including 4 GiB of reserve.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  * { box-sizing: border-box }
+  body { margin:0; background:#f2f6fb; color:#102e4d; font:1rem/1.45 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+  main { width:min(62rem,94%); margin:1rem auto 2rem }
+  a { color:#00625e; font-weight:650; text-underline-offset:.19em }
+  h1,h2,p,dl,dd { margin:0 }
+  h1 { font-size:clamp(1.6rem,5vw,2.7rem); line-height:1.1; letter-spacing:-.04em }
+  h2 { font-size:1.15rem; letter-spacing:-.02em }
+  p { margin-top:.4rem }
+  nav,.row,.buttons { display:flex; gap:.6rem; align-items:center; flex-wrap:wrap }
+  nav,.row { justify-content:space-between }
+  nav { margin:0 0 .75rem; font-size:.94rem }
+  nav a { padding:.55rem 0 }
+  .help,footer { color:#475e74; font-size:.92rem }
+  button,input,select { font:inherit; min-height:44px; border:1px solid #91abc1; border-radius:.6rem; padding:.4rem .7rem; color:inherit; background:white }
+  button,select,summary { cursor:pointer }
+  button:hover { background:#e3f4f6 }
+  button[aria-pressed=true],#share { color:#fff; background:#006b63; border-color:#006b63 }
+  #share:hover { background:#00524e }
+  :focus-visible { outline:3px solid #1c7bef; outline-offset:3px }
+  button,summary,label { font-weight:600; font-size:.94rem }
+  .buttons { margin:1rem 0; gap:.45rem }
+  .buttons button { flex:auto }
+  .layout { display:grid; grid-template-columns:1fr 1fr; gap:1rem; align-items:start }
+  .panel { background:white; border:1px solid #cedceb; border-radius:1.2rem; padding:1.2rem }
+  .budget { background:#102e4d; color:white; border-color:#102e4d; --accent:#71efd0 }
+  .budget[data-state=over] { --accent:#ffd085 }
+  .budget .help { color:#c6dbee }
+  .budget h2 { color:var(--accent); font-size:clamp(1.5rem,4vw,2rem); line-height:1.15; overflow-wrap:anywhere }
+  #usage { margin:.25rem 0 0 }
+  .graph { display:flex; background:#294e6e; position:relative; height:1.4rem; margin:1.4rem 0 1rem; border-radius:.3rem }
+  .graph span:first-child { border-radius:.3rem 0 0 .3rem }
+  #limit { position:absolute; inset:-.33rem auto -.33rem 100%; width:3px; background:white; box-shadow:0 0 0 1px #102e4d }
+  .weights { background:#84bfff }
+  .cache { background:#53dbbd }
+  .reserve { background:#fdc977 }
+  dl { display:grid; grid-template-columns:1fr auto; gap:.4rem .6rem; padding:.25rem 0 .9rem; border-bottom:1px solid #45627d }
+  dd { text-align:right; font-weight:650; overflow-wrap:anywhere }
+  dt span { display:inline-block; width:.7rem; height:.7rem; border-radius:.16rem; margin-right:.42rem }
+  .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem; margin:.8rem 0 }
+  input,select { width:100%; display:block; margin-top:.25rem; font-weight:500; font-size:1rem }
+  input:invalid { border-color:#ac3838; background:#fff4f4 }
+  summary { padding:.7rem 0; color:#00625e }
+  .share { margin-top:.8rem }
+  #copied { font-weight:600; color:#00625e }
+  footer { padding:.85rem .25rem 0 }
+  #warning { color:#842d15 }
+  #formula { margin-top:1rem; font-size:.95rem }
+  #formula a { display:inline-block; padding:.5rem 0 }
+  @media (max-width:48rem) {
+    .layout { grid-template-columns:1fr; gap:.8rem }
+    .panel { padding:1rem }
+    .buttons { gap:.3rem }
+    .buttons button { padding-inline:.5rem }
+    .share { display:flex; align-items:center; flex-wrap:wrap; gap:.55rem }
+    .share input { flex-basis:100% }
+  }
+  @media (max-width:25rem) { .grid { gap:.55rem } label,button,dl { font-size:.875rem } }
+  [hidden] { display:none !important }
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Project">
+    <strong>TryNessa AI · Open lab</strong>
+    <a href="https://github.com/m1xmstr/nessa-ai-reference-architecture">Explore on GitHub ↗</a>
+  </nav>
+  <h1>Will the model fit?</h1>
+  <p>Compare a short chat with a long one. The weights stay put, but each chat needs memory for its key and value (KV) cache.</p>
+  <noscript>Enable JavaScript to calculate. In the example, a 9 GiB model and 4 GiB reserve need 14 GiB with 8,192 cached tokens and 17 GiB with 32,768.</noscript>
+  <p id="warning" role="alert"></p>
+  <form autocomplete="off" hidden>
+    <div class="buttons" role="group" aria-label="Change the context and number of chats">
+      <button type="button" data-tokens="8192" data-count="1">1 × 8K</button>
+      <button type="button" data-tokens="32768" data-count="1">1 × 32K</button>
+      <button type="button" data-tokens="32768" data-count="2">2 × 32K</button>
+      <button type="reset">Reset all</button>
+    </div>
+    <div class="layout">
+      <div>
+        <section class="panel budget" aria-label="Estimated memory">
+          <div role="status">
+            <h2 id="verdict"></h2>
+            <p id="usage"></p>
+          </div>
+          <div id="breakdown">
+            <div class="graph" aria-hidden="true">
+              <span class="weights"></span><span class="cache"></span><span class="reserve"></span>
+              <i id="limit"></i>
+            </div>
+            <dl>
+              <dt><span class="weights"></span>Model weights</dt><dd id="model"></dd>
+              <dt><span class="cache"></span>KV cache</dt><dd id="kv"></dd>
+              <dt><span class="reserve"></span>Other memory</dt><dd id="other"></dd>
+            </dl>
+            <p id="ceiling"></p>
+            <p class="help">White line = capacity. This estimate assumes full attention on one device. Check peak memory under load.</p>
+          </div>
+        </section>
+        <div class="share">
+          <button id="share" type="button">Copy scenario link</button>
+          <span id="copied" role="status"></span>
+          <input type="text" aria-label="Select and copy scenario link" readonly hidden id="url">
+        </div>
+        <p class="help">Links include only the numbers you choose. The calculator runs locally and never inspects your machine.</p>
+      </div>
+      <section class="panel">
+        <h2>Your memory budget</h2>
+        <div class="grid">
+          <label>Capacity (GiB)<input id="capacity" type="number" min=".01" max="8192" step=".01" value="16" required></label>
+          <label>Weights (GiB)<input id="weights" type="number" min=".01" max="8192" step=".01" value="9" required></label>
+          <label>Other use (GiB)<input id="reserve" type="number" min="0" max="8192" step=".01" value="4" required></label>
+          <label>Parallel chats<input id="chats" type="number" min="1" max="128" step="1" value="1" required></label>
+        </div>
+        <label>Cached tokens per chat<input id="tokens" type="number" min="1" max="4194304" step="1" value="8192" required></label>
+        <p class="help">Use one pool of RAM or VRAM. Count loaded weights once. Include the OS, apps, runtime, temporary work and a safety margin in other use.</p>
+        <details>
+          <summary>Model settings · fictional defaults</summary>
+          <div class="grid">
+            <label>Layers<input id="layers" type="number" min="1" max="512" value="32" required></label>
+            <label>KV heads<input id="heads" type="number" min="1" max="512" value="8" required></label>
+            <label>Head dimension<input id="dimension" type="number" min="1" max="1024" value="128" required></label>
+            <label>Cache precision<select id="bytes"><option value="2">16 bit</option><option value="4">32 bit</option></select></label>
+          </div>
+          <p class="help">Use your model’s key/value head count. Cache precision and weight precision can differ.</p>
+        </details>
+      </section>
+    </div>
+  </form>
+  <section class="panel" id="formula">
+    <h2>Check the math</h2>
+    <p>Each token stores a key and a value per KV head in every layer. Multiply 2 × layers × KV heads × head dimension × bytes per value × tokens × chats. Divide by 2³⁰ to get GiB.</p>
+    <p>The starting example uses 128 KiB per token. At 8,192 tokens, the cache takes 1 GiB. At 32,768 it takes 4 GiB. That extra 3 GiB pushes the total past 16 GiB.</p>
+    <p class="help">This simplified model assumes equally long independent caches. Shared prefixes, sliding windows, offloading, cache compression and preallocation can change actual use. The model or runtime may also limit context length.</p>
+    <a href="https://huggingface.co/docs/transformers/en/kv_cache">Read about cache strategies ↗</a>
+  </section>
+  <footer>
+    <a href="https://github.com/m1xmstr/nessa-ai-reference-architecture/tree/main/examples/llm-memory">Get the offline calculator and tests</a> ·
+    <a href="https://m1xmstr.github.io/nessa-ai-reference-architecture/">Try the two-computer lab</a> ·
+    <a href="https://www.trynessa.com/">Visit TryNessa</a>
+  </footer>
+</main>
+<script>
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const form = document.querySelector('form');
+  const fields = ['capacity', 'weights', 'reserve', 'chats', 'tokens', 'layers', 'heads', 'dimension', 'bytes'].map(byId);
+  const presets = [...document.querySelectorAll('[data-tokens]')];
+  const format = value => value > 0 && value < .01 ? '<0.01' : value.toLocaleString('en-US', {maximumFractionDigits:2});
+
+  function estimate([capacity, weights, reserve, chats, tokens, layers, heads, dimension, bytes]) {
+    const perToken = 2 * layers * heads * dimension * bytes * chats / 2**30;
+    const cache = perToken * tokens;
+    const fixed = Math.round((weights + reserve) * 100) / 100;
+    const budget = Math.round((capacity - fixed) * 100) / 100;
+    return {cache, total:fixed + cache, spare:budget - cache, maxTokens:Math.max(0, Math.floor(budget / perToken))};
+  }
+
+  function render() {
+    byId('copied').textContent = '';
+    byId('url').hidden = true;
+    byId('url').value = '';
+    const invalid = fields.find(el => !el.validity.valid);
+    const [capacity, weights, reserve, chats, tokens] = fields.map(el => Number(el.value));
+    for (const button of presets) {
+      button.setAttribute('aria-pressed', Number(button.dataset.tokens) === tokens && Number(button.dataset.count) === chats);
+    }
+    byId('share').disabled = !!invalid;
+    byId('breakdown').hidden = !!invalid;
+    if (invalid) {
+      byId('verdict').textContent = 'Check your inputs';
+      byId('usage').textContent = invalid.labels[0].firstChild.textContent + ' · ' + invalid.validationMessage;
+      document.querySelector('details').open ||= invalid.closest('details') !== null;
+      return;
+    }
+    const {cache, total, spare, maxTokens} = estimate(fields.map(el => Number(el.value)));
+    document.querySelector('.budget').dataset.state = spare < 0 ? 'over' : 'within';
+    byId('verdict').textContent = spare === 0 ? 'No headroom' :
+      format(Math.abs(spare)) + (spare < 0 ? ' GiB over budget' : ' GiB left');
+    byId('usage').textContent = format(total) + ' GiB estimated on a ' + format(capacity) + ' GiB device';
+    const width = n => (100 * n / Math.max(total, capacity)) + '%';
+    byId('limit').style.left = width(capacity);
+    [weights, cache, reserve].forEach((quantity, i) => {
+      document.querySelectorAll('.graph span')[i].style.width = width(quantity);
+      byId(['model','kv','other'][i]).textContent = format(quantity) + ' GiB';
+    });
+    byId('ceiling').textContent = maxTokens
+      ? 'This budget allows up to ' + format(maxTokens) + ' cached tokens per chat by memory alone.'
+      : 'No room for even one cached token per chat.';
+  }
+
+  function loadScenario() {
+    form.reset();
+    byId('warning').textContent = '';
+    if (location.hash) {
+      const parts = location.hash.slice(1).split(',');
+      const valid = parts.length === fields.length && fields.every((field, i) => {
+        if (!/^\d{1,7}(?:\.\d{1,2})?$/.test(parts[i])) return false;
+        field.value = parts[i];
+        return !!field.value && field.validity.valid;
+      });
+      if (!valid) {
+        form.reset();
+        byId('warning').textContent = 'Invalid scenario link. Showing the original example.';
+      }
+    }
+    render();
+  }
+
+  form.addEventListener('submit', event => event.preventDefault());
+  form.addEventListener('input', render);
+  form.addEventListener('reset', () => {
+    byId('warning').textContent = '';
+    requestAnimationFrame(render);
+  });
+  for (const button of presets) {
+    button.addEventListener('click', () => {
+      byId('chats').value = button.dataset.count;
+      byId('tokens').value = button.dataset.tokens;
+      render();
+    });
+  }
+  byId('share').addEventListener('click', async () => {
+    const link = 'https://m1xmstr.github.io/nessa-ai-reference-architecture/memory/#' +
+      fields.map(el => Number(el.value)).join(',');
+    try {
+      await navigator.clipboard.writeText(link);
+      byId('copied').textContent = 'Link copied';
+    } catch {
+      byId('copied').textContent = 'Select and copy the link below.';
+      byId('url').value = link;
+      byId('url').hidden = false;
+      byId('url').select();
+    }
+  });
+  window.addEventListener('hashchange', loadScenario);
+  loadScenario();
+  form.hidden = false;
+</script>
+</body>
+</html>
